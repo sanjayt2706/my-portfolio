@@ -2,6 +2,7 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import SmoothScroll from "@/components/site/SmoothScroll";
 import RevealObserver from "@/components/site/RevealObserver";
+import AnalyticsTracker from "@/components/site/AnalyticsTracker";
 import { getAll, getSettings } from "@/lib/content";
 import { imgSrc } from "@/lib/media";
 import { preloadImg } from "@/components/site/Img";
@@ -28,6 +29,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <div className="rails" aria-hidden />
       <SmoothScroll />
       <RevealObserver />
+      <AnalyticsTracker resume={s.resume} />
       <Header nav={nav} wordmark={s.wordmark ?? "sanjay.dev"} email={s.email} location={String(s.location ?? "").split(",")[0]} timezone={s.timezone}
         avatar={avatar} menuImage={imgSrc(s.menuImage) || MENU_FALLBACK}
         socials={{ github: s.github, linkedin: s.linkedin, instagram: s.instagram, leetcode: s.leetcode }} resume={s.resume} />

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { trackAnalytics } from "@/lib/analyticsClient";
 
 const TYPES = ["Hiring / Job role", "Internship", "Freelance web / backend project", "Video editing", "Photography", "Collaboration", "Other"];
 const BUDGETS = ["< ₹10k", "₹10k–25k", "₹25k–50k", "₹50k+", "Not sure"];
@@ -85,6 +86,7 @@ export default function EnquiryForm() {
         throw new Error(String(r.status));
       }
       setState("done");
+      trackAnalytics("enquiry_success");
     } catch {
       human.reset(); // Turnstile tokens are single-use
       setState("error");

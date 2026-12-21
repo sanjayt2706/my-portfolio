@@ -41,6 +41,11 @@ export default function Dashboard({ hasDb }: { hasDb: boolean }) {
       )}
 
       <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <Link href="/admin/analytics" className="bg-ink p-5 hover:bg-ink-2">
+          <p className="eyebrow">Site traffic</p>
+          <p className="display mt-2 text-3xl">Analytics</p>
+          <p className="mt-2 text-sm text-muted">Visits, referrers, pages and conversions</p>
+        </Link>
         <Link href="/admin/enquiries" className="bg-ink p-5 hover:bg-ink-2">
           <p className="eyebrow">New enquiries</p>
           <p className="display mt-2 text-5xl text-accent">{stats?.newEnquiries ?? "–"}</p>

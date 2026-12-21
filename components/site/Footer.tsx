@@ -41,6 +41,7 @@ export default function Footer({ s, character }: { s: Doc; character: string }) 
           <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--grid)] pt-8 text-paper/60">
             <span>© {new Date().getFullYear()} {String(s.wordmark ?? "sanjay.dev").toUpperCase()}</span>
             <span>{String(s.location ?? "").split(",")[0]} · {s.timezone}</span>
+            <Link href="/privacy" className="u-link hover:text-paper">Privacy &amp; analytics</Link>
             <a href="#top" className="u-link hover:text-paper">Back to top ↑</a>
           </div>
         </div>

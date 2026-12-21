@@ -16,6 +16,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Link href="/admin" className="font-display text-lg font-bold lowercase">sanjay.dev <span className="text-accent">admin</span></Link>
         <nav className="mt-6 flex gap-1 overflow-x-auto md:flex-col">
           <Link href="/admin" className="whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-paper/5">Dashboard</Link>
+          <Link href="/admin/analytics" className="whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-paper/5">Analytics</Link>
           <Link href="/admin/media" className="whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-paper/5">Media</Link>
           <Link href="/admin/activity" className="whitespace-nowrap rounded-md px-3 py-2 text-sm hover:bg-paper/5">Activity</Link>
           {COLLECTIONS.map((c) => (

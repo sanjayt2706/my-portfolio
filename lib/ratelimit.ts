@@ -8,6 +8,7 @@ import { Redis } from "@upstash/redis";
 
 type Window = `${number} ${"s" | "m" | "h"}`;
 const RULES = {
+  analytics: { limit: 120, window: "1 m" },
   enquiry: { limit: 5, window: "1 h" },
   "login-ip": { limit: 10, window: "15 m" },
   "login-email": { limit: 30, window: "1 h" },
