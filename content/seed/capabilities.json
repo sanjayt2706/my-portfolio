@@ -1,0 +1,95 @@
+[
+  {
+    "title": "Backend & APIs",
+    "glyph": "plus",
+    "description": "REST APIs designed, documented and deployed: clean endpoints, validation at the edge, and Postman collections the next developer can actually use.",
+    "tags": [
+      "Node.js",
+      "Express",
+      "FastAPI",
+      "REST",
+      "Postman"
+    ],
+    "image": "/media/avatars/avatar-stand.webp",
+    "order": 1,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "title": "Databases & data",
+    "glyph": "dots",
+    "description": "Schemas that survive real traffic. MongoDB with Mongoose and GridFS, relational work in MySQL and SQLite, and atomic writes where counts matter.",
+    "tags": [
+      "MongoDB",
+      "Mongoose",
+      "GridFS",
+      "MySQL",
+      "SQLite"
+    ],
+    "image": "/media/avatars/avatar-chibi.webp",
+    "order": 2,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "title": "Security & auth",
+    "glyph": "ring",
+    "description": "JWT auth, role-based access (superadmin, admin, editor), bcrypt, Helmet, CORS and rate limits by default, not as an afterthought.",
+    "tags": [
+      "JWT",
+      "RBAC",
+      "bcrypt",
+      "Helmet",
+      "Rate limits"
+    ],
+    "image": "/media/avatars/avatar-bust.webp",
+    "order": 3,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "title": "AI & automation",
+    "glyph": "atom",
+    "description": "Practical AI: a Gemini consultant grounded in a firm's rate cards with a cost estimator, and XGBoost risk models explained with SHAP.",
+    "tags": [
+      "Gemini API",
+      "XGBoost",
+      "SHAP",
+      "Streamlit"
+    ],
+    "image": "/media/avatars/avatar-stand.webp",
+    "order": 4,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "title": "Video editing",
+    "glyph": "play",
+    "description": "Reels, promos and short edits with pacing that holds attention: cut, colour, sound and motion, delivered in the format each platform wants.",
+    "tags": [
+      "DaVinci Resolve",
+      "CapCut",
+      "Colour",
+      "Sound"
+    ],
+    "image": "/media/avatars/avatar-chibi.webp",
+    "order": 5,
+    "status": "published",
+    "featured": true
+  },
+  {
+    "title": "Photo & design",
+    "glyph": "burst",
+    "description": "Shooting and editing photos, and designing the graphics around a product, so launches look as good as they work.",
+    "tags": [
+      "Photoshop",
+      "Lightroom",
+      "Canva",
+      "Photography"
+    ],
+    "image": "/media/avatars/avatar-bust.webp",
+    "order": 6,
+    "status": "published",
+    "featured": true
+  }
+]

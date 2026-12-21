@@ -1,0 +1,5 @@
+[
+  {"level": "B.E. Computer Science & Engineering", "institution": "Mangalore Institute of Technology & Engineering (MITE), Moodbidri", "board": "VTU (Autonomous)", "period": "2023 – 2027 (expected)", "score": "CGPA 6.44 / 10", "highlights": ["Community Lead, Dev Studio", "NPTEL Data Mining", "Code the Stack workshop"], "order": 1, "status": "published"},
+  {"level": "Pre-University (PUC)", "institution": "SAIPUC, Shivamogga", "board": "Karnataka PU Board", "period": "2021 – 2023", "score": "88%", "highlights": [], "order": 2, "status": "published"},
+  {"level": "SSLC (10th)", "institution": "", "board": "Karnataka SSLC Board", "period": "2021", "score": "88.96%", "highlights": [], "order": 3, "status": "published"}
+]

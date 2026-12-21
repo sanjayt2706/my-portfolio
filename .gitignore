@@ -1,0 +1,30 @@
+node_modules
+.next
+out
+.env
+.env*.local
+*.log
+.DS_Store
+desktop.ini
+# raw assets stay on your PC, upload them through /admin
+Sanjay-Portfolio-Assets/
+public/uploads/
+_certs_preview.png
+*.tgz
+
+# Media lives on Cloudflare R2 (scripts/migrate-media.mjs). Only the tiny above-the-fold
+# images stay in the repo; keep this list in sync with KEEP_LOCAL in that script.
+public/media/*
+!public/media/avatars/
+public/media/avatars/*
+!public/media/avatars/mark.webp
+!public/media/avatars/mark-*
+!public/media/avatars/avatar-chibi.webp
+!public/media/avatars/avatar-chibi-*
+!public/media/avatars/laptop.webp
+!public/media/avatars/laptop-*
+
+# Local tooling
+.playwright-mcp/
+tsconfig.tsbuildinfo
+.vercel

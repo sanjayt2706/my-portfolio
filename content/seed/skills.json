@@ -1,0 +1,11 @@
+[
+  {"group": "Languages", "summary": "What I write every day, and what I reach for.", "items": ["JavaScript | daily", "Python | comfortable", "Java | comfortable", "SQL | comfortable", "C | familiar"], "order": 1, "status": "published"},
+  {"group": "Backend & APIs", "summary": "REST API design, auth and production hardening.", "items": ["Node.js | daily", "Express.js | daily", "REST API design | daily", "JWT | daily", "Role-based access control | comfortable", "FastAPI | comfortable", "Mongoose | daily", "Multer | comfortable"], "order": 2, "status": "published"},
+  {"group": "Databases", "summary": "Document and relational stores.", "items": ["MongoDB | daily", "GridFS | comfortable", "MySQL | comfortable", "SQLite | comfortable"], "order": 3, "status": "published"},
+  {"group": "Security", "summary": "Defaults I ship with every API.", "items": ["bcrypt | daily", "Helmet | daily", "CORS | daily", "Rate limiting | daily", "Request validation | daily"], "order": 4, "status": "published"},
+  {"group": "Frontend & Tools", "summary": "Enough frontend to ship the whole product.", "items": ["React | comfortable", "Tailwind CSS | comfortable", "Git & GitHub | daily", "Postman | daily", "Winston | comfortable", "Render | comfortable", "Vercel | comfortable", "Netlify | comfortable"], "order": 5, "status": "published"},
+  {"group": "AI / ML", "summary": "Applied ML and LLM integrations.", "items": ["Gemini API | comfortable", "XGBoost | familiar", "SHAP | familiar", "Streamlit | familiar"], "order": 6, "status": "published"},
+  {"group": "Core concepts", "summary": "Fundamentals.", "items": ["Data Structures & Algorithms | daily", "OOP | comfortable", "DBMS | comfortable"], "order": 7, "status": "published"},
+  {"group": "Video editing", "summary": "Reels, promos and short edits.", "items": ["Video editing | daily", "DaVinci Resolve | comfortable", "CapCut | daily", "Colour grading | comfortable", "Sound design | familiar"], "order": 8, "status": "published"},
+  {"group": "Photo & design", "summary": "Shooting, editing and graphics.", "items": ["Photography | comfortable", "Adobe Photoshop | comfortable", "Adobe Lightroom | comfortable", "Canva | comfortable"], "order": 9, "status": "published"}
+]

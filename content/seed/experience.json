@@ -1,0 +1,4 @@
+[
+  {"role": "Backend & Full-stack Developer", "org": "Aarnav Structura (client)", "period": "2026", "kind": "Freelance", "bullets": ["Shipped website, admin dashboard and REST API to production.", "Built a Gemini-powered AI project consultant and enquiry system.", "Resolved a live SMTP email outage by migrating to Resend's HTTPS API."], "image": "", "logo": "", "link": "https://aarnavstructura.in", "order": 1, "status": "published"},
+  {"role": "Community Lead", "org": "Dev Studio · MITE", "period": "2025 – present", "kind": "Leadership", "bullets": ["Led hands-on web development sessions and technical discussions.", "Built the community platform (MERN) with an admin review workflow."], "image": "/media/leadership/dev-studio-session.jpg", "logo": "/media/leadership/dev-studio-logo.jpg", "link": "", "order": 2, "status": "published"}
+]

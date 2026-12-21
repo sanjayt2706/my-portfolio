@@ -1,0 +1,43 @@
+[
+  {
+    "name": "Aarnav Structura",
+    "url": "https://aarnavstructura.in",
+    "client": "Aarnav Structura",
+    "year": "2026",
+    "roles": [
+      "Backend",
+      "Frontend",
+      "Deployment"
+    ],
+    "stack": [
+      "React",
+      "Express",
+      "MongoDB",
+      "Gemini"
+    ],
+    "screenshot": "",
+    "live": true,
+    "order": 1,
+    "featured": true,
+    "status": "published"
+  },
+  {
+    "name": "Dev Studio \u00b7 MITE",
+    "url": "https://devstudioclub.netlify.app/",
+    "client": "Dev Studio, MITE",
+    "year": "2025",
+    "roles": [
+      "Full-stack"
+    ],
+    "stack": [
+      "React",
+      "Express",
+      "MongoDB"
+    ],
+    "screenshot": "",
+    "live": true,
+    "order": 2,
+    "featured": true,
+    "status": "published"
+  }
+]

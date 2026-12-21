@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Driver Behaviour Analysis & Risk Prediction",
+    "kind": "Major project",
+    "year": "2026",
+    "team": [
+      "Sanjay T",
+      "Team of 4"
+    ],
+    "guide": "",
+    "abstract": "An Android app streams 50 Hz accelerometer and gyroscope data and 1 Hz GPS to a FastAPI backend. Trips are validated and stored in SQLite, 24 features are engineered over 5-second windows, and an XGBoost model (0.90 macro F1 on a held-out, trip-grouped UAH-DriveSet split) scores risk, with SHAP explaining each trip in a Streamlit dashboard.",
+    "pdf": "",
+    "cover": "",
+    "projectSlug": "driverisk",
+    "order": 1,
+    "status": "published",
+    "featured": true
+  }
+]

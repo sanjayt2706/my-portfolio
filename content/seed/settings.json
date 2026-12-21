@@ -1,0 +1,85 @@
+{
+  "name": "Sanjay T",
+  "wordmark": "sanjay.dev",
+  "role": "Backend Developer",
+  "heroTitle": "Real APIs.|Real systems.|A real developer.",
+  "heroSub": "Building secure APIs [plus], AI-powered features [atom] and edits that hold attention [pinwheel], from Shivamogga to production.",
+  "availability": "Open to backend / SDE roles \u00b7 2027",
+  "location": "Shivamogga, Karnataka",
+  "timezone": "GMT+5:30",
+  "bioShort": "Final-year Computer Science student at MITE. I built, secured and shipped a production REST API, admin dashboard and Gemini-powered chatbot for a construction firm, and fixed a live email outage in production. When I'm not writing backend code, I'm editing video or behind a camera.",
+  "bioLong": "I'm a final-year Computer Science student (2027 batch) at Mangalore Institute of Technology and Engineering, focused on backend engineering.\n\nMy main production work is the full platform for Aarnav Structura: a React website, an admin dashboard with CMS and analytics, and an Express + MongoDB REST API secured with JWT, bcrypt, Helmet and role-based access control. I also built an AI project consultant on the Gemini API and diagnosed a live email outage by moving delivery to Resend's HTTPS API.\n\nI lead the Dev Studio community at MITE, where I run hands-on web development sessions. Outside code, I edit videos and shoot photos, which keeps my eye for detail sharp.",
+  "portraits": [
+    "/media/avatars/portrait-real.webp",
+    "/media/avatars/avatar-bust.webp",
+    "/media/avatars/avatar-stand.webp",
+    "/media/avatars/avatar-chibi.webp"
+  ],
+  "stats": [
+    "4 | Projects shipped",
+    "11 | Certifications",
+    "0.90 | Macro F1 on DriveRisk",
+    "1 | Production client platform"
+  ],
+  "workedWith": [
+    "Aarnav Structura | https://aarnavstructura.in",
+    "Dev Studio \u00b7 MITE | https://devstudioclub.netlify.app/",
+    "IISc \u00b7 Rhapsody 2025 | /about#certifications",
+    "Deloitte \u00b7 Forage | /about#certifications",
+    "Google Cloud | https://coursera.org/verify/HG0ZPFP6SJBC",
+    "NPTEL | /about#certifications"
+  ],
+  "currently": [
+    "Building | This portfolio + admin CMS",
+    "Learning | Docker, Redis, system design",
+    "Practising | DSA on LeetCode"
+  ],
+  "statement": "Sanjay T / Backend developer / Based in Karnataka, India",
+  "email": "sanjaykundakar16@gmail.com",
+  "phone": "+91 97425 45430",
+  "github": "https://github.com/sanjayt2706",
+  "linkedin": "https://linkedin.com/in/sanjayKundakar",
+  "leetcode": "https://leetcode.com/u/sanjayt27",
+  "instagram": "https://instagram.com/sanjxy_t",
+  "resume": "/media/resume/Sanjay-T-Backend-Developer-Resume.pdf",
+  "showVideo": true,
+  "showPhotos": true,
+  "seoDescription": "Sanjay T: backend developer (Node.js, Express, MongoDB). Production APIs, admin platforms, AI integrations, plus video editing and photography.",
+  "heroCharacter": "/media/avatars/avatar-chibi.webp",
+  "avatarMark": "/media/avatars/mark.webp",
+  "badge": "Available for the right team \u2733 GMT+5:30",
+  "wave": [
+    "Backend engineering",
+    "REST APIs",
+    "AI & automation",
+    "Databases",
+    "Video editing",
+    "Photography"
+  ],
+  "statementText": "I build backends [burst] that *hold up* in production.",
+  "aboutTitle": "Backend first, then everything",
+  "aboutParagraphs": [
+    "[spark] I'm Sanjay! [clover] A final-year Computer Science student at MITE, Moodbidri, who builds the part of the product nobody sees: APIs, auth, databases and the plumbing that keeps them alive. [globe]",
+    "[burst] For Aarnav Structura I designed, secured and shipped a full platform: a React website, an admin dashboard with CMS and analytics, and an Express + MongoDB REST API, plus a Gemini-powered project consultant. When their email died in production, I traced it to blocked SMTP and moved delivery to Resend's HTTPS API. [pinwheel]",
+    "On my team's DriveRisk project I own the FastAPI backend that takes 50 Hz sensor data from an Android app and turns it into explainable risk scores. [atom]",
+    "Off the keyboard I edit video and shoot photos [ring], which is why I care how things look as much as how they work. Have something worth building? Let's ship it [plus] together! [burst]"
+  ],
+  "aboutImages": [
+    "/media/workspace/ws-3.webp",
+    "/media/workspace/ws-4.webp",
+    "/media/workspace/ws-2.webp",
+    "/media/workspace/ws-5.webp"
+  ],
+  "statsTitle": "4 projects.|11 certifications.",
+  "statsText": "Across construction tech [ring], mobility AI [dots], community platforms [atom] and creative edits, built for real people, on real servers [globe], with an editor's eye on every detail [spark].",
+  "statsImage": "/media/avatars/avatar-bust.webp",
+  "menuImage": "/media/avatars/avatar-bust.webp",
+  "footerCharacter": "/media/avatars/avatar-stand.webp",
+  "heroWords": [
+    "developer",
+    "builder",
+    "engineer",
+    "editor"
+  ],
+  "statementSub": "Fix what slows teams down \u00b7 Ship it for real users"
+}

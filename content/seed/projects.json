@@ -1,0 +1,226 @@
+[
+  {
+    "title": "Aarnav Structura Platform",
+    "slug": "aarnav-structura",
+    "year": "2026",
+    "type": "Client",
+    "categories": [
+      "Backend",
+      "Full-stack",
+      "AI",
+      "Websites"
+    ],
+    "oneLiner": "Website, admin platform and AI consultant for a construction firm, live in production.",
+    "role": "Sole developer: API, admin, website, deployment",
+    "stack": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "React",
+      "JWT",
+      "Gemini API",
+      "Resend",
+      "Render",
+      "Vercel"
+    ],
+    "highlights": [
+      "Designed, built and deployed a 3-part system: React website, admin dashboard with CMS + analytics, and an Express + MongoDB REST API (documented in API.md + Postman).",
+      "Secured with JWT, bcrypt, Helmet, validation and role-based access (superadmin, admin, editor); logins limited to 10 attempts / 15 min.",
+      "AI project consultant on the Gemini API using the firm's knowledge base and rate cards, with a cost estimator and chat-to-enquiry hand-off (30 req / 10 min).",
+      "Enquiry management (search, status, bulk actions, email alerts, CSV/Excel export) and visitor analytics by device, browser and source; Multer + GridFS uploads, Winston logging.",
+      "Diagnosed a live email outage caused by the host blocking SMTP; restored delivery via Resend's HTTPS API and fixed CORS / reverse-proxy issues."
+    ],
+    "body": "",
+    "cover": "",
+    "preview": "",
+    "video": "",
+    "gallery": [],
+    "live": "https://aarnavstructura.in",
+    "github": "https://github.com/sanjayt2706/frontend-AarnavStructura",
+    "order": 1,
+    "featured": true,
+    "status": "published",
+    "repos": [
+      "Website (React + Vite) | https://github.com/sanjayt2706/frontend-AarnavStructura",
+      "Admin dashboard | https://github.com/sanjayt2706/aarnav-structura-frontend-admin",
+      "REST API (Express + MongoDB) | https://github.com/sanjayt2706/aarnav-structura-Backend",
+      "API v1 | https://github.com/sanjayt2706/backend--AarnavStructura"
+    ]
+  },
+  {
+    "title": "DriveRisk: Driver Behaviour & Risk Prediction",
+    "slug": "driverisk",
+    "year": "2026",
+    "type": "Major project",
+    "categories": [
+      "Backend",
+      "AI"
+    ],
+    "oneLiner": "Android sensor data \u2192 FastAPI \u2192 XGBoost risk scores explained with SHAP.",
+    "role": "Backend (FastAPI) in a team of 4",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "SQLite",
+      "Kotlin",
+      "XGBoost",
+      "SHAP",
+      "Streamlit"
+    ],
+    "highlights": [
+      "FastAPI backend receiving 50 Hz accelerometer + gyroscope and 1 Hz GPS from an Android app; validates uploads and stores trips in SQLite.",
+      "24 engineered features over 5-second windows; XGBoost reaches 0.90 macro F1 on a held-out, trip-grouped split (UAH-DriveSet).",
+      "SHAP explains each trip's risk factors in a Streamlit dashboard."
+    ],
+    "body": "",
+    "cover": "/media/projects/driverisk-poster.jpg",
+    "preview": "/media/projects/driverisk-preview.mp4",
+    "video": "/media/projects/driverisk.mp4",
+    "gallery": [],
+    "live": "",
+    "github": "https://github.com/sanjayt2706/DriverBehaviorProject",
+    "order": 0,
+    "featured": true,
+    "status": "published",
+    "repos": [
+      "Android app \u2192 FastAPI \u2192 XGBoost + SHAP | https://github.com/sanjayt2706/DriverBehaviorProject"
+    ]
+  },
+  {
+    "title": "Dev Studio Community Platform",
+    "slug": "dev-studio",
+    "year": "2025",
+    "type": "Personal",
+    "categories": [
+      "Full-stack",
+      "Websites"
+    ],
+    "oneLiner": "MERN platform for MITE's Dev Studio: events, members, resources and join requests.",
+    "role": "Community lead + full-stack developer",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Tailwind CSS",
+      "Netlify",
+      "Render"
+    ],
+    "highlights": [
+      "Events, announcements, projects, members and resources, with an online join form.",
+      "JWT-protected admin panel and an application-review workflow with server-generated reference IDs and status updates."
+    ],
+    "body": "",
+    "cover": "/media/leadership/dev-studio-session.jpg",
+    "preview": "",
+    "video": "",
+    "gallery": [],
+    "live": "https://devstudioclub.netlify.app/",
+    "github": "https://github.com/sanjayt2706/dev-studio-frontend",
+    "order": 3,
+    "featured": true,
+    "status": "published",
+    "repos": [
+      "Website + admin (React 19, Tailwind 4, GSAP) | https://github.com/sanjayt2706/dev-studio-frontend",
+      "REST API (members, events, JWT) | https://github.com/sanjayt2706/dev-studio-backend",
+      "Dev Studio hub | https://github.com/sanjayt2706/mite-devstudio-hub"
+    ]
+  },
+  {
+    "title": "URL Shortener API",
+    "slug": "url-shortener",
+    "year": "2025",
+    "type": "Personal",
+    "categories": [
+      "Backend"
+    ],
+    "oneLiner": "Short IDs, redirects and atomic click analytics.",
+    "role": "Solo",
+    "stack": [
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose"
+    ],
+    "highlights": [
+      "REST endpoints that generate short IDs and redirect visitors, logging each click atomically.",
+      "Analytics endpoint returns total clicks and visit timestamps."
+    ],
+    "body": "",
+    "cover": "",
+    "preview": "",
+    "video": "",
+    "gallery": [],
+    "live": "",
+    "github": "https://github.com/sanjayt2706/Url-Shortner",
+    "order": 4,
+    "featured": true,
+    "status": "published",
+    "repos": [
+      "URL shortener API | https://github.com/sanjayt2706/Url-Shortner"
+    ]
+  },
+  {
+    "title": "Expense Tracker",
+    "slug": "expense-tracker",
+    "year": "2025",
+    "type": "Personal",
+    "categories": [
+      "Mobile"
+    ],
+    "oneLiner": "Flutter expense tracker with Provider state, date-wise view and category charts.",
+    "role": "Solo",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Provider"
+    ],
+    "highlights": [
+      "Provider state management across screens.",
+      "Date-wise expense view and category charts."
+    ],
+    "body": "",
+    "cover": "",
+    "preview": "",
+    "video": "",
+    "gallery": [],
+    "live": "",
+    "github": "https://github.com/sanjayt2706/expensetracker",
+    "repos": [
+      "Flutter app | https://github.com/sanjayt2706/expensetracker"
+    ],
+    "order": 5,
+    "featured": false,
+    "status": "published"
+  },
+  {
+    "title": "TEDx MITE",
+    "slug": "tedx-mite",
+    "year": "2025",
+    "type": "Personal",
+    "categories": [
+      "Websites"
+    ],
+    "oneLiner": "Event website for TEDx MITE (add the details in /admin).",
+    "role": "",
+    "stack": [
+      "TypeScript"
+    ],
+    "highlights": [],
+    "body": "",
+    "cover": "",
+    "preview": "",
+    "video": "",
+    "gallery": [],
+    "live": "",
+    "github": "https://github.com/sanjayt2706/TEDx-MITE-",
+    "repos": [
+      "Website | https://github.com/sanjayt2706/TEDx-MITE-"
+    ],
+    "order": 6,
+    "featured": false,
+    "status": "draft"
+  }
+]
