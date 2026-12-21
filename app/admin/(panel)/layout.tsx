@@ -2,12 +2,14 @@ import Link from "next/link";
 import { COLLECTIONS } from "@/lib/collections";
 import { hasDb } from "@/lib/db";
 import { hasR2 } from "@/lib/storage";
-import LogoutButton from "@/components/admin/LogoutButton";
+import LogoutButton, { SignOutEverywhereButton } from "@/components/admin/LogoutButton";
+import { requireAdminPage } from "@/lib/guard";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin", robots: { index: false, follow: false } };
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  await requireAdminPage(); // includes the "sign out everywhere" revocation check
   return (
     <div className="min-h-screen md:grid md:grid-cols-[240px_1fr]">
       <aside className="border-b hairline p-5 md:sticky md:top-0 md:h-screen md:border-b-0 md:border-r md:overflow-y-auto">
@@ -24,6 +26,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <p>DB: {hasDb ? <span className="text-accent">connected</span> : <span className="text-error">not set</span>}</p>
           <p>Storage: {hasR2 ? <span className="text-accent">R2</span> : "local (dev)"}</p>
           <div className="flex gap-3 pt-2"><Link href="/" target="_blank" className="u-link">View site ↗</Link><LogoutButton /></div>
+          <SignOutEverywhereButton />
         </div>
       </aside>
       <div className="p-5 md:p-10">

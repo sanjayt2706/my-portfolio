@@ -1,16 +1,53 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 const TYPES = ["Hiring / Job role", "Internship", "Freelance web / backend project", "Video editing", "Photography", "Collaboration", "Other"];
 const BUDGETS = ["< ₹10k", "₹10k–25k", "₹25k–50k", "₹50k+", "Not sure"];
 const TIMELINES = ["ASAP", "2–4 weeks", "1–3 months", "Flexible"];
 
+type Turnstile = { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id: string) => void; remove: (id: string) => void };
+declare global { interface Window { turnstile?: Turnstile } }
+
+/** Cloudflare's always-pass TEST key in dev; the real key must be set in production. */
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || (process.env.NODE_ENV === "production" ? "" : "1x00000000000000000000AA");
+const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+let loader: Promise<Turnstile> | null = null;
+function loadTurnstile() {
+  loader ??= new Promise<Turnstile>((resolve, reject) => {
+    if (window.turnstile) return resolve(window.turnstile);
+    const s = Object.assign(document.createElement("script"), { src: SCRIPT, async: true, defer: true });
+    s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("turnstile missing")));
+    s.onerror = () => { loader = null; reject(new Error("turnstile failed to load")); };
+    document.head.appendChild(s);
+  });
+  return loader;
+}
+
+/** Spam check widget. It writes its token into a hidden "cf-turnstile-response" input in the form. */
+function useTurnstile() {
+  const box = useRef<HTMLDivElement>(null);
+  const id = useRef<string | null>(null);
+  useEffect(() => {
+    if (!SITE_KEY || !box.current) return;
+    let gone = false;
+    loadTurnstile().then((t) => {
+      if (gone || !box.current || id.current) return;
+      id.current = t.render(box.current, { sitekey: SITE_KEY, theme: "dark", size: "flexible", appearance: "interaction-only" });
+    }).catch(() => {});
+    return () => { gone = true; if (id.current) window.turnstile?.remove(id.current); id.current = null; };
+  }, []);
+  return { box, reset: () => { if (id.current) window.turnstile?.reset(id.current); } };
+}
+
 export default function EnquiryForm() {
   const [type, setType] = useState(TYPES[0]);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const started = useRef(Date.now());
+  const human = useTurnstile();
+  const [serverMsg, setServerMsg] = useState("");
   const paid = ["Freelance web / backend project", "Video editing", "Photography"].includes(type);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -23,12 +60,17 @@ export default function EnquiryForm() {
     if (!fd.consent) errs.consent = "Please confirm.";
     setErrors(errs);
     if (Object.keys(errs).length) return;
-    setState("sending");
+    setState("sending"); setServerMsg("");
     try {
       const r = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...fd, elapsed: Date.now() - started.current }) });
-      if (!r.ok) throw new Error(await r.text());
+      if (!r.ok) {
+        // 403 = spam check, 429 = rate limit, 503 = not configured: the server's text explains which.
+        setServerMsg(r.status === 400 ? "" : (await r.text()).slice(0, 200));
+        throw new Error(String(r.status));
+      }
       setState("done");
     } catch {
+      human.reset(); // Turnstile tokens are single-use
       setState("error");
     }
   }
@@ -78,11 +120,12 @@ export default function EnquiryForm() {
         OK to contact me about this enquiry.
       </label>
       <Err k="consent" />
+      <div ref={human.box} className="min-h-0" />
       <div className="flex flex-wrap items-center gap-4">
         <button disabled={state === "sending"} className="btn-roll h-12 items-center rounded-full bg-accent px-7 font-medium text-ink disabled:opacity-60">
           <span>{state === "sending" ? "Sending…" : "Send enquiry"}</span><span>{state === "sending" ? "Sending…" : "Send enquiry"}</span>
         </button>
-        <p id="form-status" aria-live="polite" className="text-sm text-error">{state === "error" ? "Couldn't send. Try again, or email me directly." : ""}</p>
+        <p id="form-status" aria-live="polite" className="text-sm text-error">{state === "error" ? serverMsg || "Couldn't send. Try again, or email me directly." : ""}</p>
       </div>
     </form>
   );

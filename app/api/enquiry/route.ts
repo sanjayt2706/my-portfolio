@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import crypto from "node:crypto";
 import { connect, hasDb, model } from "@/lib/db";
+import { clientIp, limitedResponse, rateLimit } from "@/lib/ratelimit";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(80),
@@ -15,20 +17,13 @@ const schema = z.object({
   consent: z.literal("yes"),
   website: z.string().max(0).optional().default(""), // honeypot
   elapsed: z.number().optional().default(0),
+  "cf-turnstile-response": z.string().max(2048).optional().default(""),
 });
 
-// Simple per-instance rate limit (5 / hour / IP). Swap for Upstash Redis in production for multi-instance accuracy.
-const hits = new Map<string, number[]>();
-function limited(ip: string) {
-  const now = Date.now(), hour = 3600_000;
-  const arr = (hits.get(ip) ?? []).filter((t) => now - t < hour);
-  arr.push(now); hits.set(ip, arr);
-  return arr.length > 5;
-}
-
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  if (limited(ip)) return new NextResponse("Too many requests, try again later.", { status: 429 });
+  const ip = clientIp(req);
+  const rl = await rateLimit("enquiry", ip); // 5 / hour / IP, shared across instances
+  if (!rl.ok) return limitedResponse(rl);
 
   let data: z.infer<typeof schema>;
   try {
@@ -38,7 +33,14 @@ export async function POST(req: Request) {
   }
   if (data.website || data.elapsed < 3000) return NextResponse.json({ ok: true }); // silently drop bots
 
-  const { website, elapsed, consent, ...doc } = data;
+  const human = await verifyTurnstile(data["cf-turnstile-response"], ip);
+  if (!human.ok) {
+    return human.status === 503
+      ? new NextResponse("Temporarily unavailable. Please email me directly.", { status: 503 })
+      : new NextResponse("Couldn't verify you're human. Please try again.", { status: 403 });
+  }
+
+  const { website, elapsed, consent, "cf-turnstile-response": _token, ...doc } = data;
   const record = { ...doc, status: "new", ipHash: crypto.createHash("sha256").update(ip + (process.env.AUTH_SECRET ?? "")).digest("hex").slice(0, 16), userAgent: req.headers.get("user-agent")?.slice(0, 200) };
 
   if (hasDb) {

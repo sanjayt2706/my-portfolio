@@ -1,11 +1,30 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { COOKIE, verifySession } from "./auth";
+import { redirect } from "next/navigation";
+import { COOKIE, verifySession, type Session } from "./auth";
+import { currentSessionVersion } from "./sessionVersion";
 
-/** Server-side check used by every /api/admin route (never trust the UI alone). */
+/**
+ * Full session check: signature + expiry (also done at the edge by middleware) AND the
+ * revocation counter, which only the server can read. Tokens minted before the last
+ * "sign out everywhere" carry an older `ver` and are rejected here.
+ */
+async function session(): Promise<Session | null> {
+  const s = await verifySession((await cookies()).get(COOKIE)?.value);
+  if (!s) return null;
+  return (s.ver ?? 0) === (await currentSessionVersion()) ? s : null;
+}
+
+/** For /api/admin routes: throws a 401 Response (never trust the UI alone). */
 export async function requireAdmin() {
-  const token = (await cookies()).get(COOKIE)?.value;
-  const session = await verifySession(token);
-  if (!session) throw new Response("Unauthorized", { status: 401 });
-  return session;
+  const s = await session();
+  if (!s) throw new Response("Unauthorized", { status: 401 });
+  return s;
+}
+
+/** For admin pages/layouts: redirects to the login page instead. */
+export async function requireAdminPage() {
+  const s = await session();
+  if (!s) redirect("/admin/login");
+  return s;
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { connect, hasDb, model } from "@/lib/db";
-import { requireAdmin } from "@/lib/guard";
+import { requireAdminPage } from "@/lib/guard";
 import { ACTIVITY } from "@/lib/activity";
 
 export const metadata = { title: "Activity" };
@@ -11,7 +11,7 @@ const PAGE = 100;
 
 /** Read-only audit trail: who changed what, when (kept 180 days). */
 export default async function ActivityPage({ searchParams }: { searchParams: Promise<{ action?: string; collection?: string; page?: string }> }) {
-  await requireAdmin();
+  await requireAdminPage();
   const sp = await searchParams;
   const action = ACTIONS.includes(sp.action ?? "") ? sp.action : undefined;
   const collection = /^[a-z]{2,30}$/.test(sp.collection ?? "") ? sp.collection : undefined;
