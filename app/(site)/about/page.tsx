@@ -1,3 +1,4 @@
+import { profileJson, handle, pageMeta } from "@/lib/seo";
 import { getAll, getSettings, lines } from "@/lib/content";
 import { RevealLines, FadeUp } from "@/components/site/Reveal";
 import Markdown from "@/components/site/Markdown";
@@ -8,26 +9,29 @@ import Section from "@/components/site/Section";
 import Img from "@/components/site/Img";
 import { imageList } from "@/lib/media";
 
-export const metadata = { title: "About" };
+export const metadata = pageMeta("/about", "About Sanjay Kundakar", "Meet Sanjay T, a backend developer and Computer Science student at MITE. Explore his projects, experience, certifications and social profiles.");
 
 export default async function About() {
   const [s, edu, exp, skills, certs, caps] = await Promise.all([getSettings(), getAll("education"), getAll("experience"), getAll("skills"), getAll("certifications"), getAll("capabilities")]);
   const portraits = imageList(s.portraits);
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: profileJson(s, true) }} />
       <section className="wrap pb-10 pt-[clamp(32px,5vw,72px)]">
-        <h1 className="title-u"><span className="tu">About</span></h1>
+        <h1 className="title-u"><span className="tu">About Sanjay T</span></h1>
         <div className="mt-16 grid gap-12 md:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] md:gap-20">
           {portraits[0] && (
             <FadeUp><Img src={portraits[0]} alt={s.name} sizes="(min-width: 768px) 36vw, 100vw" className="aspect-[4/5] h-auto w-full rounded-[22px] bg-tile object-cover object-top" /></FadeUp>
           )}
           <div>
+            <h2 className="mb-4 font-display text-3xl font-semibold">Sanjay Kundakar</h2>
             <Markdown text={s.bioLong} className="text-lg md:text-xl" />
             <div className="mt-10 flex flex-wrap gap-5">
               {s.resume && <a href={s.resume} target="_blank" rel="noopener" className="btn-roll h-12 items-center rounded-full bg-accent px-6 font-medium text-ink"><span>Download resume ↓</span><span>Download resume ↓</span></a>}
               {s.github && <a href={s.github} target="_blank" rel="noopener" className="u-link self-center">GitHub ↗</a>}
               {s.linkedin && <a href={s.linkedin} target="_blank" rel="noopener" className="u-link self-center">LinkedIn ↗</a>}
-              {s.leetcode && <a href={s.leetcode} target="_blank" rel="noopener" className="u-link self-center">LeetCode ↗</a>}
+              {handle(s.leetcode) && <a href={s.leetcode} rel="me" className="u-link self-center">LeetCode · {handle(s.leetcode)}</a>}
+              {handle(s.instagram) && <a href={s.instagram} rel="me" className="u-link self-center">Instagram · @{handle(s.instagram)}</a>}
             </div>
           </div>
         </div>

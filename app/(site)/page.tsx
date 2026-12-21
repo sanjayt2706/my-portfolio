@@ -1,3 +1,4 @@
+import { pageMeta, profileJson } from "@/lib/seo";
 import { Fragment } from "react";
 import Link from "next/link";
 import { normalizeSections, type SectionKey } from "@/lib/home";
@@ -17,6 +18,12 @@ import { FadeUp, RevealLines } from "@/components/site/Reveal";
 import { imageList } from "@/lib/media";
 import { preloadImg } from "@/components/site/Img";
 import { HERO_FALLBACK, HERO_SIZES } from "@/lib/media";
+
+export async function generateMetadata() {
+  const s = await getSettings();
+  return pageMeta("/", "Sanjay T (Sanjay Kundakar) | " + (s.role || "Backend Developer"),
+    s.seoDescription || "Sanjay Kundakar builds backend APIs, full-stack applications and machine learning projects. Explore DriveRisk, Aarnav Structura and his video work.");
+}
 
 export default async function Home() {
   const [s, projects, videos, skills, certs, caps, reports] = await Promise.all([
@@ -154,6 +161,7 @@ export default async function Home() {
   };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: profileJson(s) }} />
       {normalizeSections(s.homeSections).filter((x) => x.on).map(({ key }) => <Fragment key={key}>{sections[key]()}</Fragment>)}
     </>
   );

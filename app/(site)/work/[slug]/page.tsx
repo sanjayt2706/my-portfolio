@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = p.seoTitle || p.title;
   const description = p.seoDescription || p.oneLiner || undefined;
   // The image itself comes from ./opengraph-image.tsx (file metadata wins over openGraph.images).
-  return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description, type: "article" }, twitter: { card: "summary_large_image", title, description } };
+  return { title, description, alternates: { canonical: `/work/${p.slug}` }, openGraph: { title, description, type: "article", url: `/work/${p.slug}` }, twitter: { card: "summary_large_image", title, description } };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {

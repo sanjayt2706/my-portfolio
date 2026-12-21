@@ -8,17 +8,13 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
 import { getSettings } from "@/lib/content";
 
-/** Absolute base for OG/Twitter image URLs: explicit env, else Vercel's production domain, else local. */
-function siteUrl() {
-  const v = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
-  try { return new URL(v || "http://localhost:3000"); } catch { return new URL("http://localhost:3000"); }
-}
+import { origin } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
   const title = `${s.name ?? "Sanjay T"}: ${s.role ?? "Backend Developer"}`;
   return {
-    metadataBase: siteUrl(),
+    metadataBase: new URL(origin),
     title: { default: title, template: `%s | ${s.name ?? "Sanjay T"}` },
     description: s.seoDescription,
     openGraph: { title, description: s.seoDescription, type: "website" },

@@ -1,6 +1,7 @@
+import { pageMeta } from "@/lib/seo";
 import { getAll, getSettings, lines } from "@/lib/content";
 import { WorkMarquee, WorkList } from "@/components/site/WorkRows";
-export const metadata = { title: "Work" };
+export const metadata = pageMeta("/work", "Software projects", "Explore Sanjay Kundakar’s software projects, including DriveRisk and Aarnav Structura, with architecture notes, demos and GitHub repositories.");
 export default async function WorkPage() {
   const [projects, s] = await Promise.all([getAll("projects"), getSettings()]);
   const repos = projects.flatMap((p) => lines(p.repos).map((r) => { const [label, url] = r.split("|").map((x) => x.trim()); return { label, url, project: p.title.split(":")[0] }; }));

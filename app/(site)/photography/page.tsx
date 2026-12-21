@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 import { getAll } from "@/lib/content";
 import PhotoGrid from "@/components/site/PhotoGrid";
 import { RevealLines } from "@/components/site/Reveal";
-export const metadata = { title: "Photography" };
+export const metadata = pageMeta("/photography", "Photography", "Browse the photography portfolio of Sanjay Kundakar (Sanjay T), developer, photographer and video editor.");
 export default async function PhotoPage() {
   const photos = await getAll("photos");
   return (

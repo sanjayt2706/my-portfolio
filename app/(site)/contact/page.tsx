@@ -1,8 +1,9 @@
+import { pageMeta } from "@/lib/seo";
 import { getSettings } from "@/lib/content";
 import EnquiryForm from "@/components/site/EnquiryForm";
 import CopyEmail from "@/components/site/CopyEmail";
 import { RevealLines } from "@/components/site/Reveal";
-export const metadata = { title: "Contact" };
+export const metadata = pageMeta("/contact", "Contact Sanjay Kundakar", "Contact Sanjay T about backend engineering roles, internships, software projects and creative collaborations.");
 export default async function Contact() {
   const s = await getSettings();
   return (

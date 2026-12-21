@@ -1,6 +1,7 @@
+import { pageMeta } from "@/lib/seo";
 import { getAll } from "@/lib/content";
 import VideoGallery from "@/components/site/VideoGallery";
-export const metadata = { title: "Edits" };
+export const metadata = pageMeta("/video", "Video editing", "Watch reels, app promos and video edits by Sanjay T, including his work on the DriveRisk project.");
 export default async function VideoPage() {
   const all = await getAll("videos");
   return (

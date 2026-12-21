@@ -7,14 +7,23 @@ import Img from "./Img";
 export type Cap = { title: string; glyph?: string; description?: string; tags?: string[] | string; image?: string };
 const arr = (v: unknown) => (Array.isArray(v) ? v : String(v ?? "").split(",")).map((s) => String(s).trim()).filter(Boolean);
 
+const illustrations: Record<string, string> = {
+  "backend & apis": "/capabilities/backend.svg",
+  "databases & data": "/capabilities/database.svg",
+  "security & auth": "/capabilities/security.svg",
+  "ai & automation": "/capabilities/automation.svg",
+};
+
 function Card({ c }: { c: Cap }) {
+  const illustration = illustrations[c.title.trim().toLowerCase()];
+  const image = illustration || c.image;
   return (
     <div className="relative flex h-full min-h-[clamp(520px,44vw,780px)] flex-col gap-5 overflow-hidden rounded-[28px] bg-paper p-[clamp(24px,3vw,44px)] text-ink max-md:min-h-0">
       <div className="relative z-10 grid h-[clamp(64px,6vw,88px)] w-[clamp(64px,6vw,88px)] place-items-center rounded-[22px] bg-accent text-ink max-md:bg-ink max-md:text-accent">
         <Glyph name={(c.glyph || "burst") as GlyphName} className="h-[52%] w-[52%] !text-current" />
       </div>
-      {c.image && (
-        <Img src={c.image} alt="" blur={false} sizes="(min-width: 768px) 26vw, 256px" className="pointer-events-none z-0 w-auto object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.25)] md:absolute md:bottom-0 md:right-[2%] md:h-[88%] md:max-w-[52%] md:object-right-bottom max-md:mx-auto max-md:h-64" />
+      {image && (
+        <Img src={image} alt="" blur={false} sizes="(min-width: 768px) 26vw, 256px" className={`pointer-events-none z-0 w-auto object-contain drop-shadow-[0_30px_40px_rgba(0,0,0,.25)] md:absolute md:right-[2%] md:h-[88%] md:object-right-bottom max-md:mx-auto max-md:h-64 ${illustration ? "md:max-w-[47%] md:bottom-[3%]" : "md:max-w-[52%] md:bottom-0"}`} />
       )}
       <h3 className="relative z-10 font-display text-[clamp(2rem,3.6vw,3.4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.04em] md:max-w-[56%]">{c.title}</h3>
       <p className="relative z-10 text-[1.05rem] leading-[1.5] text-ink/80 md:max-w-[52%] md:text-[1.15rem]">{c.description}</p>
