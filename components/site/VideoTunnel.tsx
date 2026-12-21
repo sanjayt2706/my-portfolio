@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import * as THREE from "three";
-import { Lightbox, type VideoItem } from "./VideoGallery";
+import VideoGallery, { Lightbox, type VideoItem } from "./VideoGallery";
 import { imgSrc } from "@/lib/media";
 
 /**
@@ -15,16 +15,25 @@ export default function VideoTunnel({ items, perItemVh = 70, label = "Video edit
   const tag = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
+  const [fallback, setFallback] = useState(false);
   const N = items.length;
 
   useEffect(() => {
     const el = mount.current, sec = section.current;
-    if (!el || !sec || !N) return;
+    if (fallback || !el || !sec || !N) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobile = window.matchMedia("(max-width: 767px)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    } catch {
+      setFallback(true);
+      return;
+    }
+    const showGallery = () => setFallback(true);
+    renderer.domElement.addEventListener("webglcontextlost", showGallery);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1 : 1.25));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     el.appendChild(renderer.domElement);
 
@@ -44,7 +53,8 @@ export default function VideoTunnel({ items, perItemVh = 70, label = "Video edit
 
     const videos: HTMLVideoElement[] = items.map((it) => {
       const v = document.createElement("video");
-      v.crossOrigin = "anonymous"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.src = it.preview || it.src; // CORS mode before src: R2 is cross-origin
+      v.addEventListener("error", showGallery);
+      v.crossOrigin = "anonymous"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.src = it.preview || it.src; // CORS mode before src: R2 is cross-origin
       if (it.poster) v.poster = imgSrc(it.poster);
       return v;
     });
@@ -155,14 +165,16 @@ export default function VideoTunnel({ items, perItemVh = 70, label = "Video edit
 
     return () => {
       cancelAnimationFrame(id); ro.disconnect(); io.disconnect(); removeEventListener("scroll", onScroll);
-      videos.forEach((v) => { v.pause(); v.removeAttribute("src"); v.load(); });
+      videos.forEach((v) => { v.removeEventListener("error", showGallery); v.pause(); v.removeAttribute("src"); v.load(); });
       meshes.forEach((m) => { m.geometry.dispose(); (m.material as THREE.Material).dispose(); });
       textures.forEach((t) => t.dispose());
+      renderer.domElement.removeEventListener("webglcontextlost", showGallery);
       renderer.dispose(); renderer.domElement.remove();
     };
-  }, [items, N]);
+  }, [items, N, fallback]);
 
   if (!N) return null;
+  if (fallback) return <VideoGallery items={items} />;
   const order = Array.from({ length: N }, (_, i) => (active - Math.floor(N / 2) + i + N * 4) % N);
 
   return (

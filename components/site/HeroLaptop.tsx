@@ -5,7 +5,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 /** Real 3D aluminium laptop: spins very slowly at rest; scrolling adds extra spin + tilt. */
-export default function HeroLaptop() {
+export default function HeroLaptop({ onReady }: { onReady: (ready: boolean) => void }) {
   const mount = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -13,8 +13,15 @@ export default function HeroLaptop() {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      return; // Keep the pre-rendered laptop when WebGL is unavailable.
+    }
+    renderer.domElement.addEventListener("webglcontextlost", () => onReady(false));
+    renderer.domElement.addEventListener("webglcontextrestored", () => onReady(true));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 768 ? 1 : 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.95;
@@ -68,17 +75,22 @@ export default function HeroLaptop() {
     resize();
     const ro = new ResizeObserver(resize); ro.observe(el);
 
-    let lastY = scrollY, spin = 0, kick = 0, id = 0, t0 = performance.now();
+    renderer.render(scene, camera);
+    onReady(true);
+    const start = performance.now();
+    let id = 0;
+    let last = start;
+    let sp = Math.min(1, Math.max(0, scrollY / innerHeight));
     const loop = (t: number) => {
       id = requestAnimationFrame(loop);
-      if (scrollY > innerHeight * 1.3) return; // off screen: idle
-      const dt = Math.min(50, t - t0); t0 = t;
-      const dy = scrollY - lastY; lastY = scrollY;
-      kick += dy * 0.0016;                       // scrolling winds it up
-      kick *= 0.93;
-      spin += (reduce ? 0 : 0.00012 * dt) + kick * 0.18;  // very slow idle spin + scroll boost
-      const sp = Math.min(1, scrollY / innerHeight);
-      pivot.rotation.y = 2.45 + spin;
+      if (scrollY > innerHeight * 1.05) return;
+      const target = Math.min(1, Math.max(0, scrollY / innerHeight));
+      const dt = t - last;
+      if (Math.abs(target - sp) < 0.0005 && dt < 32) return;
+      sp += (target - sp) * (1 - Math.exp(-dt / 56));
+      last = t;
+      // One turn across the hero, independent of refresh rate and scroll speed.
+      pivot.rotation.y = 2.45 + sp * Math.PI * 2 + (reduce ? 0 : (t - start) * 0.00032);
       pivot.rotation.x = 0.35 + Math.sin(t / 2600) * 0.06 + sp * 0.5;  // gentle float + tilts as you scroll
       pivot.rotation.z = -0.78 + Math.sin(t / 3100) * 0.05 - sp * 0.35;
       hinge.rotation.x = -0.26 - sp * 0.5;      // lid opens wider as you scroll
@@ -91,7 +103,7 @@ export default function HeroLaptop() {
       geos.forEach((g) => g.dispose()); [alu, dark, black, screenMat].forEach((m) => m.dispose());
       pmrem.dispose(); renderer.dispose(); renderer.domElement.remove();
     };
-  }, []);
+  }, [onReady]);
 
   return <div ref={mount} className="h-full w-full" aria-hidden />;
 }

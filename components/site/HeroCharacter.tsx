@@ -12,28 +12,7 @@ const HeroLaptop = dynamic(() => import("./HeroLaptop"), { ssr: false });
 export default function HeroCharacter({ src, alt }: { src: string | ImageValue; alt: string }) {
   const layer = useRef<HTMLDivElement>(null);
   const [go, setGo] = useState(false);
-  const [laptop, setLaptop] = useState(false);
-  // 3D only where it's cheap and visible: wide screens with a mouse, motion allowed.
-  // Phones / reduced motion get the static render (WebGL setup costs ~1.5s of CPU on mid-range phones).
-  // The static image is also the server-rendered default (mode null), so on phones it's in the
-  // first HTML and can be the LCP; desktop swaps to 3D after hydration, before the loader lifts.
-  const [mode, setMode] = useState<"3d" | "static" | null>(null);
-  useEffect(() => {
-    const big = window.matchMedia("(min-width: 768px) and (pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setMode(big && !reduce ? "3d" : "static");
-  }, []);
-
-  // three.js is the heaviest thing on the page: fetch it only after the loader lifts and the
-  // browser is idle, so it never competes with the hero image (LCP) or first input.
-  useEffect(() => {
-    if (!go || mode !== "3d") return;
-    const ric = (window as any).requestIdleCallback as ((cb: () => void, o?: { timeout: number }) => number) | undefined;
-    if (ric) { const id = ric(() => setLaptop(true), { timeout: 2000 }); return () => (window as any).cancelIdleCallback(id); }
-    const t = setTimeout(() => setLaptop(true), 1200);
-    return () => clearTimeout(t);
-  }, [go, mode]);
-
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const start = () => setGo(true);
     if ((window as any).__siteReady) start();
@@ -41,7 +20,9 @@ export default function HeroCharacter({ src, alt }: { src: string | ImageValue; 
     const t = setTimeout(start, 2600);
     const fade = () => {
       if (!layer.current) return;
-      const o = Math.max(0, 1 - scrollY / (innerHeight * 1.05));
+      const progress = Math.max(0, scrollY / innerHeight);
+      const o = Math.min(1, Math.max(0, (1.05 - progress) / 0.45));
+      layer.current.style.setProperty("--turn", (progress * 360) + "deg");
       layer.current.style.opacity = String(o);
       layer.current.style.visibility = o === 0 ? "hidden" : "visible";
     };
@@ -54,8 +35,8 @@ export default function HeroCharacter({ src, alt }: { src: string | ImageValue; 
       {/* floating laptop, L-shape, centre-left */}
       <div className="absolute left-[27vw] top-[6svh] aspect-square w-[min(30vw,520px)] max-md:left-auto max-md:right-[0vw] max-md:top-[8svh] max-md:w-[44vw] max-md:opacity-60">
         <div className={`hero-drop prop h-full ${go ? "is-go" : ""}`}>
-          <div className="h-full w-full drop-shadow-[0_40px_50px_rgba(0,0,0,.55)]">{mode !== "3d" && <Img src={LAPTOP_STATIC} alt="" eager blur={false} sizes="44vw" className="hero-bob h-full w-full object-contain" />}
-            {mode === "3d" && laptop && <HeroLaptop />}</div>
+          <div className="h-full w-full drop-shadow-[0_40px_50px_rgba(0,0,0,.55)]">{!ready && <div className="absolute inset-0" style={{ transform: "perspective(800px) rotateY(var(--turn, 0deg)) rotateZ(calc(var(--turn, 0deg) * -0.08) )" }}><Img src={LAPTOP_STATIC} alt="" eager blur={false} sizes="44vw" className="hero-bob absolute inset-0 h-full w-full object-contain" /></div>}
+            <HeroLaptop onReady={setReady} /></div>
         </div>
       </div>
       {/* character */}
