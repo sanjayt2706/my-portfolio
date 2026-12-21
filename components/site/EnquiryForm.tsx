@@ -29,16 +29,28 @@ function loadTurnstile() {
 function useTurnstile() {
   const box = useRef<HTMLDivElement>(null);
   const id = useRef<string | null>(null);
+  const [status, setStatus] = useState<"pending" | "ready" | "failed">("pending");
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    if (!SITE_KEY || !box.current) return;
+    if (!SITE_KEY || !box.current) { setStatus("failed"); return; }
+    setStatus("pending");
     let gone = false;
     loadTurnstile().then((t) => {
       if (gone || !box.current || id.current) return;
-      id.current = t.render(box.current, { sitekey: SITE_KEY, theme: "dark", size: "flexible", appearance: "interaction-only" });
-    }).catch(() => {});
+      id.current = t.render(box.current, { sitekey: SITE_KEY, theme: "dark", size: "flexible", appearance: "always",
+        callback: () => { if (!gone) setStatus("ready"); },
+        "error-callback": () => { if (!gone) setStatus("failed"); },
+        "expired-callback": () => { if (!gone) setStatus("pending"); },
+        "timeout-callback": () => { if (!gone) setStatus("failed"); },
+      });
+    }).catch(() => { if (!gone) setStatus("failed"); });
     return () => { gone = true; if (id.current) window.turnstile?.remove(id.current); id.current = null; };
-  }, []);
-  return { box, reset: () => { if (id.current) window.turnstile?.reset(id.current); } };
+  }, [attempt]);
+  return { box, status, reset: () => {
+    setStatus("pending");
+    if (!window.turnstile) loader = null;
+    setAttempt((n) => n + 1);
+  } };
 }
 
 export default function EnquiryForm() {
@@ -60,6 +72,10 @@ export default function EnquiryForm() {
     if (!fd.consent) errs.consent = "Please confirm.";
     setErrors(errs);
     if (Object.keys(errs).length) return;
+    if (human.status !== "ready" || !fd["cf-turnstile-response"]) {
+      human.reset();
+      return;
+    }
     setState("sending"); setServerMsg("");
     try {
       const r = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...fd, elapsed: Date.now() - started.current }) });
@@ -121,9 +137,13 @@ export default function EnquiryForm() {
       </label>
       <Err k="consent" />
       <div ref={human.box} className="min-h-0" />
+      {human.status !== "ready" && <div role="status" className="text-sm text-paper/80">
+        {human.status === "failed" ? "Verification unavailable." : "Waiting for verification."}{" "}
+        <button type="button" className="underline" onClick={human.reset}>Retry verification</button>
+      </div>}
       <div className="flex flex-wrap items-center gap-4">
-        <button disabled={state === "sending"} className="btn-roll h-12 items-center rounded-full bg-accent px-7 font-medium text-ink disabled:opacity-60">
-          <span>{state === "sending" ? "Sending…" : "Send enquiry"}</span><span>{state === "sending" ? "Sending…" : "Send enquiry"}</span>
+        <button type="submit" disabled={state === "sending" || human.status !== "ready"} className="inline-flex h-12 items-center rounded-full bg-accent px-7 font-medium text-ink disabled:opacity-60">
+          <span>{state === "sending" ? "Sending…" : "Send enquiry"}</span>
         </button>
         <p id="form-status" aria-live="polite" className="text-sm text-error">{state === "error" ? serverMsg || "Couldn't send. Try again, or email me directly." : ""}</p>
       </div>
